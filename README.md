@@ -14,10 +14,25 @@
 - Menampilkan daftar tempat makan di sekitar kampus ITERA yang dimuat dengan `fetch`.
 - Pencarian berdasarkan judul tempat makan dan filter berdasarkan kategori.
 - Halaman detail untuk melihat informasi lengkap tempat makan (Kategori, Alamat, Harga Rata-rata, Jam Buka) serta menghapus data.
-- Form tambah tempat makan dengan validasi input judul dan penyimpanan otomatis ke `localStorage`.
+- Form tambah tempat makan dengan validasi input judul dan penyimpanan permanen ke basis data PostgreSQL melalui API FastAPI.
 - Halaman statistik berisi tabel jumlah tempat makan per kategori.
 
-## Menjalankan secara lokal
+## Menjalankan Backend FastAPI + PostgreSQL (Minggu 12)
+
+```bash
+cd api
+python -m venv .venv
+# Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env   # isi DATABASE_URL ke PostgreSQL lokal (kuliner_124140007)
+alembic upgrade head
+psql -U postgres -d kuliner_124140007 -f seed.sql
+fastapi dev app/main.py
+```
+
+- Dokumentasi Swagger UI: `http://localhost:8000/docs`
+
+## Menjalankan Frontend React (`app/`)
 
 ```bash
 cd app

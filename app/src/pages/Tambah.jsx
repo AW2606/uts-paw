@@ -19,18 +19,23 @@ export default function Tambah() {
 
   const ubah = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
-  const simpan = (e) => {
+  const simpan = async (e) => {
     e.preventDefault()
     if (form.judul.trim().length < 3) {
       setGalat('Judul wajib diisi, minimal 3 karakter.')
       return
     }
-    tambah({
-      ...form,
-      judul: form.judul.trim(),
-      hargaRataRata: Number(form.hargaRataRata),
-    })
-    navigate('/koleksi')
+    try {
+      setGalat('')
+      await tambah({
+        ...form,
+        judul: form.judul.trim(),
+        hargaRataRata: Number(form.hargaRataRata),
+      })
+      navigate('/koleksi')
+    } catch (err) {
+      setGalat(err.message)
+    }
   }
 
   return (
