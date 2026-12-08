@@ -36,7 +36,8 @@
 }
 
 .formulir input,
-.formulir select {
+.formulir select,
+.formulir textarea {
   padding: 0.7rem 0.9rem;
   border: 1px solid #dcded6;
   border-radius: 10px;
@@ -47,12 +48,15 @@
 
 #judul,
 #alamat,
-#jamBuka {
+#jamBuka,
+#catatanAi,
+#ringkasanAi {
   background-color: #ffffff;
 }
 
 .formulir input:focus,
-.formulir select:focus {
+.formulir select:focus,
+.formulir textarea:focus {
   outline: none;
   border-color: #18362b;
   background-color: #ffffff;
@@ -63,6 +67,13 @@
   color: #b44c32;
   font-size: 0.88rem;
   font-weight: 600;
+}
+
+.aksi-ai {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.4rem;
 }
 
 .formulir button {
@@ -78,7 +89,58 @@
   cursor: pointer;
 }
 
-.formulir button:hover {
+.formulir .tombol-ai,
+.formulir .tombol-batal-ai {
+  margin-top: 0.25rem;
+  padding: 0.55rem 1.15rem;
+  font-size: 0.88rem;
+}
+
+.formulir .tombol-ai {
+  background: #2f5d4c;
+}
+
+.formulir .tombol-ai:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.formulir .tombol-batal-ai {
+  background: #7c2d12;
+}
+
+.status-ai {
+  margin: 0.25rem 0 0;
+  font-size: 0.88rem;
+  color: #4b5563;
+}
+
+.kotak-hasil-ai {
+  margin-top: 0.5rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  background: #f8fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.label-ai {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #1e3a8a;
+}
+
+.peringatan-rendah {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #9a3412;
+  font-weight: 600;
+}
+
+.formulir button:hover:not(:disabled) {
   opacity: 0.9;
 }
 

@@ -14,7 +14,7 @@
 - Menampilkan daftar tempat makan di sekitar kampus ITERA yang dimuat dengan `fetch`.
 - Pencarian berdasarkan judul tempat makan dan filter berdasarkan kategori.
 - Halaman detail untuk melihat informasi lengkap tempat makan (Kategori, Alamat, Harga Rata-rata, Jam Buka) serta menghapus data.
-- Form tambah tempat makan dengan validasi input judul dan penyimpanan permanen ke basis data PostgreSQL melalui API FastAPI.
+- Form tambah tempat makan dengan validasi input judul, fitur **Saran Kategori & Ringkasan AI** (`POST /ai/saran-kuliner`), dan penyimpanan permanen ke basis data PostgreSQL melalui API FastAPI.
 - Halaman statistik berisi tabel jumlah tempat makan per kategori.
 
 ## Menjalankan Backend FastAPI + PostgreSQL (Minggu 12)
